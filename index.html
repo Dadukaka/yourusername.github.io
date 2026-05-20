@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Strategy Portfolio — Web & Email Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --ink:       #0d0a17;
+  --ink-70:    #3d3555;
+  --ink-40:    #9088a8;
+  --ink-15:    #e8e5f0;
+  --paper:     #faf9fc;
+  --white:     #ffffff;
+  --purple:    #5B2D8E;
+  --purple-2:  #7c3aed;
+  --purple-3:  #c4b5fd;
+  --purple-faint: #f3eeff;
+  --gold:      #c8952a;
+  --gold-faint:#fef6e4;
+  --green:     #1a6b42;
+  --green-faint:#edfaf4;
+  --red:       #b91c1c;
+  --border:    rgba(91,45,142,0.1);
+  --serif:     'Fraunces', Georgia, serif;
+  --sans:      'DM Sans', system-ui, sans-serif;
+  --mono:      'DM Mono', monospace;
+  --radius:    12px;
+  --shadow:    0 2px 20px rgba(13,10,23,.06);
+  --shadow-lg: 0 8px 48px rgba(13,10,23,.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 58px;
+  background: rgba(250,249,252,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 17px; font-weight: 300;
+  color: var(--ink); letter-spacing: -0.2px;
+}
+.nav-logo span { color: var(--purple); font-weight: 600; }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  font-size: 13px; color: var(--ink-70);
+  font-weight: 400; transition: color .15s;
+}
+.nav-links a:hover { color: var(--purple); }
+.nav-cta {
+  background: var(--purple); color: white !important;
+  font-size: 13px; font-weight: 500;
+  padding: 8px 18px; border-radius: 99px;
+  transition: background .15s;
+}
+.nav-cta:hover { background: var(--purple-2) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 86vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: var(--ink);
+  z-index: 0;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; top: -200px; right: -100px;
+  width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(91,45,142,.55) 0%, transparent 65%);
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; bottom: -150px; left: 10%;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,149,42,.18) 0%, transparent 65%);
+}
+.hero-left {
+  position: relative; z-index: 1;
+  padding: 5rem 3rem 5rem 4rem;
+  color: white;
+}
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 11px;
+  color: var(--purple-3); letter-spacing: .1em;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.hero-kicker::before {
+  content: '';
+  width: 32px; height: 1px; background: var(--purple-3);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 300; line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 1.5rem;
+}
+.hero h1 em { font-style: italic; color: #c4a0f0; }
+.hero h1 strong { font-weight: 600; color: white; }
+.hero-desc {
+  font-size: 16px; line-height: 1.75;
+  color: rgba(255,255,255,.6);
+  max-width: 440px; margin-bottom: 2.5rem;
+}
+.hero-desc strong { color: rgba(255,255,255,.85); font-weight: 500; }
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.stat-item label {
+  display: block; font-size: 10px;
+  font-family: var(--mono); letter-spacing: .1em;
+  text-transform: uppercase; color: rgba(255,255,255,.4);
+  margin-bottom: 5px;
+}
+.stat-item span {
+  font-size: 22px; font-weight: 600;
+  color: white;
+}
+.stat-item span em { font-style: normal; color: var(--purple-3); }
+
+.hero-right {
+  position: relative; z-index: 1;
+  padding: 3rem 4rem 3rem 2rem;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.hero-preview-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex; align-items: center; gap: 1rem;
+  transition: background .2s, border-color .2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.hero-preview-card:hover {
+  background: rgba(255,255,255,.1);
+  border-color: rgba(196,165,240,.4);
+}
+.hero-preview-card.active {
+  background: rgba(91,45,142,.35);
+  border-color: rgba(196,165,240,.5);
+}
+.hpc-num {
+  font-family: var(--mono); font-size: 10px;
+  color: rgba(255,255,255,.3); width: 28px; flex-shrink: 0;
+}
+.hpc-body { flex: 1; }
+.hpc-title { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.85); line-height: 1.35; }
+.hpc-tag { font-size: 10px; color: rgba(255,255,255,.4); margin-top: 2px; }
+.hpc-status {
+  font-size: 9px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 99px;
+  flex-shrink: 0;
+}
+.status-live { background: rgba(26,107,66,.4); color: #6ee7b7; border: 1px solid rgba(110,231,183,.2); }
+.status-draft { background: rgba(200,149,42,.15); color: #fcd34d; border: 1px solid rgba(252,211,77,.2); }
+.status-soon { background: rgba(255,255,255,.07); color: rgba(255,255,255,.35); border: 1px solid rgba(255,255,255,.1); }
+
+/* ── SECTION WRAPPER ── */
+.section { max-width: 1140px; margin: 0 auto; padding: 5rem 2.5rem; }
+.section-head { margin-bottom: 3rem; }
+.section-eyebrow {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--purple-2); letter-spacing: .1em;
+  text-transform: uppercase; display: flex;
+  align-items: center; gap: 8px; margin-bottom: .75rem;
+}
+.section-eyebrow::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--purple-2); opacity: .4; }
+.section-title {
+  font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 300; color: var(--ink); letter-spacing: -.5px; line-height: 1.15;
+}
+.section-title strong { font-weight: 600; }
+.section-sub {
+  margin-top: .75rem; font-size: 15px;
+  color: var(--ink-70); max-width: 560px; line-height: 1.7;
+}
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.filter-btn {
+  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  padding: 7px 16px; border-radius: 99px;
+  border: 1.5px solid var(--border); background: white;
+  color: var(--ink-70); cursor: pointer;
+  transition: all .15s;
+}
+.filter-btn:hover { border-color: var(--purple); color: var(--purple); }
+.filter-btn.active {
+  background: var(--purple); border-color: var(--purple);
+  color: white;
+}
+
+/* ── CASE STUDY GRID ── */
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.cs-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.cs-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(91,45,142,.25);
+}
+.cs-card.featured { border-color: var(--purple); border-width: 1.5px; }
+
+.cs-card-thumb {
+  height: 130px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.thumb-1 { background: linear-gradient(135deg, #1a0533 0%, #3b1266 100%); }
+.thumb-2 { background: linear-gradient(135deg, #0f1f3d 0%, #1e3a5f 100%); }
+.thumb-3 { background: linear-gradient(135deg, #0d2818 0%, #1a5436 100%); }
+.thumb-4 { background: linear-gradient(135deg, #2d1a00 0%, #5c3800 100%); }
+.thumb-5 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+.thumb-6 { background: linear-gradient(135deg, #2d0a1a 0%, #5c1435 100%); }
+.thumb-7 { background: linear-gradient(135deg, #1a2d0a 0%, #2e5c14 100%); }
+.thumb-8 { background: linear-gradient(135deg, #0a1a2d 0%, #142e5c 100%); }
+.thumb-9 { background: linear-gradient(135deg, #2d2d0a 0%, #5c5c14 100%); }
+.thumb-10 { background: linear-gradient(135deg, #1a0a2d 0%, #360a5c 100%); }
+.thumb-11 { background: linear-gradient(135deg, #0a2d2d 0%, #145c5c 100%); }
+.thumb-12 { background: linear-gradient(135deg, #2d0a0a 0%, #5c1414 100%); }
+
+.thumb-label {
+  font-family: var(--mono); font-size: 9px;
+  color: rgba(255,255,255,.3); letter-spacing: .12em;
+  text-transform: uppercase; position: absolute;
+  bottom: 10px; left: 14px;
+}
+.thumb-icon {
+  font-size: 36px; opacity: .7;
+}
+.thumb-coming {
+  font-family: var(--serif); font-style: italic;
+  font-size: 13px; color: rgba(255,255,255,.25);
+}
+
+/* Featured badge */
+.feat-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--gold); color: white;
+  font-size: 9px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 99px;
+}
+
+.cs-card-body {
+  padding: 1.1rem 1.25rem 1.25rem;
+  display: flex; flex-direction: column;
+  flex: 1; gap: 8px;
+}
+.cs-meta {
+  display: flex; align-items: center;
+  justify-content: space-between;
+}
+.cs-category {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--purple-2); letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.cs-status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-live { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+.dot-wip { background: var(--gold); box-shadow: 0 0 0 3px rgba(200,149,42,.2); }
+.dot-soon { background: var(--ink-40); }
+
+.cs-title {
+  font-family: var(--serif); font-size: 1.05rem;
+  font-weight: 300; color: var(--ink); line-height: 1.3;
+  letter-spacing: -.2px;
+}
+.cs-desc {
+  font-size: 12.5px; color: var(--ink-70); line-height: 1.6;
+  flex: 1;
+}
+.cs-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.cs-tag {
+  font-size: 10px; padding: 2px 8px; border-radius: 99px;
+  background: var(--purple-faint); color: var(--purple);
+  font-weight: 500;
+}
+.cs-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 10px; border-top: 1px solid var(--ink-15);
+  margin-top: auto;
+}
+.cs-link {
+  font-size: 12px; font-weight: 600; color: var(--purple);
+  display: flex; align-items: center; gap: 5px;
+  transition: gap .15s;
+}
+.cs-card:hover .cs-link { gap: 8px; }
+.cs-link-disabled { font-size: 12px; color: var(--ink-40); font-style: italic; }
+.cs-impact {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--green); background: var(--green-faint);
+  padding: 3px 8px; border-radius: 99px;
+}
+
+/* ── APPROACH SECTION ── */
+.approach-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.approach-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem 1.25rem;
+}
+.approach-num {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--ink-40); margin-bottom: .75rem;
+}
+.approach-card h3 {
+  font-family: var(--serif); font-size: 1.1rem;
+  font-weight: 300; color: var(--ink);
+  margin-bottom: .5rem; line-height: 1.25;
+}
+.approach-card p { font-size: 12px; color: var(--ink-70); line-height: 1.6; }
+
+/* ── CTA BAND ── */
+.cta-band {
+  background: var(--ink); color: white;
+  padding: 4rem 2.5rem; text-align: center;
+}
+.cta-band h2 {
+  font-family: var(--serif); font-size: 2rem;
+  font-weight: 300; margin-bottom: .75rem;
+  letter-spacing: -.3px;
+}
+.cta-band h2 em { font-style: italic; color: #c4a0f0; }
+.cta-band p { color: rgba(255,255,255,.55); font-size: 15px; margin-bottom: 2rem; }
+.cta-buttons { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.btn-primary {
+  background: var(--purple); color: white;
+  padding: 13px 28px; border-radius: 99px;
+  font-size: 14px; font-weight: 600;
+  transition: background .15s; display: inline-flex;
+  align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--purple-2); }
+.btn-ghost {
+  border: 1.5px solid rgba(255,255,255,.2); color: rgba(255,255,255,.7);
+  padding: 12px 24px; border-radius: 99px; font-size: 14px;
+  transition: border-color .15s, color .15s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,.5); color: white; }
+
+/* ── FOOTER ── */
+footer {
+  background: #080512; color: rgba(255,255,255,.3);
+  padding: 2rem 2.5rem; display: flex;
+  align-items: center; justify-content: space-between;
+  font-size: 12px;
+}
+footer strong { color: rgba(255,255,255,.6); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cs-card {
+  animation: fadeUp .5s ease both;
+}
+.cs-card:nth-child(1) { animation-delay: .05s; }
+.cs-card:nth-child(2) { animation-delay: .1s; }
+.cs-card:nth-child(3) { animation-delay: .15s; }
+.cs-card:nth-child(4) { animation-delay: .2s; }
+.cs-card:nth-child(5) { animation-delay: .25s; }
+.cs-card:nth-child(6) { animation-delay: .3s; }
+.cs-card:nth-child(7) { animation-delay: .35s; }
+.cs-card:nth-child(8) { animation-delay: .4s; }
+.cs-card:nth-child(9) { animation-delay: .45s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right { display: none; }
+  .cs-grid { grid-template-columns: 1fr 1fr; }
+  .approach-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .cs-grid { grid-template-columns: 1fr; }
+  .approach-grid { grid-template-columns: 1fr; }
+  nav .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Your<span>Name</span></div>
+  <div class="nav-links">
+    <a href="#work">Case Studies</a>
+    <a href="#approach">My Approach</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:yourname@email.com" class="nav-links nav-cta">Get in touch →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+    <div class="hero-kicker">Marketing Strategy Portfolio</div>
+    <h1>
+      <em>Behaviour-first</em><br>
+      <strong>digital marketing</strong><br>
+      for mission-driven orgs
+    </h1>
+    <p class="hero-desc">
+      I apply <strong>neuromarketing science, behavioural economics, and conversion research</strong> to real digital problems — donation forms, email campaigns, donor journeys, and more.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <label>Case studies</label>
+        <span>1 <em>live</em></span>
+      </div>
+      <div class="stat-item">
+        <label>In progress</label>
+        <span>11</span>
+      </div>
+      <div class="stat-item">
+        <label>Frameworks cited</label>
+        <span>7<em>+</em></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <a href="camh_portfolio_case_study.html" class="hero-preview-card active">
+      <div class="hpc-num">01</div>
+      <div class="hpc-body">
+        <div class="hpc-title">CAMH Donation Form — Neuromarketing Audit</div>
+        <div class="hpc-tag">Conversion Optimisation · Behavioural Design</div>
+      </div>
+      <span class="hpc-status status-live">Live</span>
+    </a>
+    <div class="hero-preview-card">
+      <div class="hpc-num">02</div>
+      <div class="hpc-body">
+        <div class="hpc-title">Email Subject Line A/B Strategy — Nonprofit Sector</div>
+        <div class="hpc-tag">Email Marketing · Copywriting</div>
+      </div>
+      <span class="hpc-status status-draft">Draft</span>
+    </div>
+    <div class="hero-preview-card">
+      <div class="hpc-num">03</div>
+      <div class="hpc-body">
+        <div class="hpc-title">Donor Re-engagement Email Sequence</div>
+        <div class="hpc-tag">Email Automation · Segmentation</div>
+      </div>
+      <span class="hpc-status status-soon">Coming</span>
+    </div>
+    <div class="hero-preview-card">
+      <div class="hpc-num">04</div>
+      <div class="hpc-body">
+        <div class="hpc-title">Monthly Giving Upsell — Behavioural Nudge</div>
+        <div class="hpc-tag">CRO · Mental Accounting</div>
+      </div>
+      <span class="hpc-status status-soon">Coming</span>
+    </div>
+    <div class="hero-preview-card">
+      <div class="hpc-num">05</div>
+      <div class="hpc-body">
+        <div class="hpc-title">+ 7 more case studies in progress</div>
+        <div class="hpc-tag">Scroll to explore all →</div>
+      </div>
+      <span class="hpc-status status-soon">Soon</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- CASE STUDIES GRID -->
+<section class="section" id="work">
+  <div class="section-head">
+    <div class="section-eyebrow">Case Studies</div>
+    <h2 class="section-title">Strategy in <strong>practice</strong></h2>
+    <p class="section-sub">Each case study identifies a real problem, applies named research, and proposes a measurable fix. Click any live case study to read the full analysis.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+    <button class="filter-btn" onclick="filterCards('conversion', this)">Conversion</button>
+    <button class="filter-btn" onclick="filterCards('email', this)">Email</button>
+    <button class="filter-btn" onclick="filterCards('donor', this)">Donor Journey</button>
+    <button class="filter-btn" onclick="filterCards('ux', this)">UX &amp; Web</button>
+    <button class="filter-btn" onclick="filterCards('content', this)">Content</button>
+  </div>
+
+  <div class="cs-grid" id="csGrid">
+
+    <!-- ── CARD 1: LIVE ── -->
+    <div class="cs-card featured" data-tags="conversion ux">
+      <div class="cs-card-thumb thumb-1">
+        <div class="thumb-icon">🧠</div>
+        <div class="thumb-label">Case Study 01</div>
+      </div>
+      <div class="feat-badge">⭐ Featured</div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">Conversion · UX</span>
+          <span class="cs-status-dot dot-live" title="Published"></span>
+        </div>
+        <h3 class="cs-title">CAMH Donation Form — Neuromarketing Audit & Redesign</h3>
+        <p class="cs-desc">Identified 7 evidence-based friction points in the live donation modal and redesigned using Kahneman, Cialdini, Hick's Law, and 4 other peer-reviewed frameworks.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">Prospect Theory</span>
+          <span class="cs-tag">Social Proof</span>
+          <span class="cs-tag">Hick's Law</span>
+          <span class="cs-tag">Loss Aversion</span>
+        </div>
+        <div class="cs-footer">
+          <a href="camh_portfolio_case_study.html" class="cs-link">Read case study →</a>
+          <span class="cs-impact">+30–50% avg gift</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 2 ── -->
+    <div class="cs-card" data-tags="email content">
+      <div class="cs-card-thumb thumb-2">
+        <div class="thumb-icon">✉️</div>
+        <div class="thumb-label">Case Study 02</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">Email Marketing</span>
+          <span class="cs-status-dot dot-wip" title="In progress"></span>
+        </div>
+        <h3 class="cs-title">Subject Line Psychology — What Makes Donors Open</h3>
+        <p class="cs-desc">A framework for writing nonprofit email subject lines using curiosity gaps, loss aversion framing, and social norm language — with A/B test templates.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">Curiosity Gap</span>
+          <span class="cs-tag">Loewenstein 1994</span>
+          <span class="cs-tag">A/B Testing</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">In progress — coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 3 ── -->
+    <div class="cs-card" data-tags="donor email">
+      <div class="cs-card-thumb thumb-3">
+        <div class="thumb-icon">🔄</div>
+        <div class="thumb-label">Case Study 03</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">Email · Donor Journey</span>
+          <span class="cs-status-dot dot-soon"></span>
+        </div>
+        <h3 class="cs-title">Lapsed Donor Re-engagement Email Sequence</h3>
+        <p class="cs-desc">A 5-email re-engagement journey using identity reaffirmation, sunk cost framing, and social proof — designed to reactivate donors who haven't given in 12+ months.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">Identity Theory</span>
+          <span class="cs-tag">Segmentation</span>
+          <span class="cs-tag">Automation</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 4 ── -->
+    <div class="cs-card" data-tags="conversion donor">
+      <div class="cs-card-thumb thumb-4">
+        <div class="thumb-icon">📈</div>
+        <div class="thumb-label">Case Study 04</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">Conversion · Donor</span>
+          <span class="cs-status-dot dot-soon"></span>
+        </div>
+        <h3 class="cs-title">Monthly Giving Upgrade — Behavioural Nudge Strategy</h3>
+        <p class="cs-desc">How to convert one-time donors to monthly givers using Thaler's Mental Accounting, commitment devices, and smart default framing on donation forms.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">Mental Accounting</span>
+          <span class="cs-tag">Default Effect</span>
+          <span class="cs-tag">Thaler 1985</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 5 ── -->
+    <div class="cs-card" data-tags="email content">
+      <div class="cs-card-thumb thumb-5">
+        <div class="thumb-icon">🎯</div>
+        <div class="thumb-label">Case Study 05</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">Email · Segmentation</span>
+          <span class="cs-status-dot dot-soon"></span>
+        </div>
+        <h3 class="cs-title">Personalisation at Scale — Segmenting Donor Emails by Giving Motivation</h3>
+        <p class="cs-desc">Using motivation research (altruistic vs. social vs. impact-driven donors) to create distinct email tracks that speak to each segment's core driver.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">Segmentation</span>
+          <span class="cs-tag">Personalisation</span>
+          <span class="cs-tag">Motivation Theory</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 6 ── -->
+    <div class="cs-card" data-tags="ux conversion">
+      <div class="cs-card-thumb thumb-6">
+        <div class="thumb-icon">🖥️</div>
+        <div class="thumb-label">Case Study 06</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">UX · Landing Page</span>
+          <span class="cs-status-dot dot-soon"></span>
+        </div>
+        <h3 class="cs-title">Donation Landing Page — Above the Fold Optimisation</h3>
+        <p class="cs-desc">Auditing what appears in the first viewport of a nonprofit donation landing page — hero image choice, headline framing, and the F-pattern reading path.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">F-Pattern</span>
+          <span class="cs-tag">Gutenberg Principle</span>
+          <span class="cs-tag">Visual Hierarchy</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 7 ── -->
+    <div class="cs-card" data-tags="content email">
+      <div class="cs-card-thumb thumb-7">
+        <div class="thumb-icon">📖</div>
+        <div class="thumb-label">Case Study 07</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">Content · Storytelling</span>
+          <span class="cs-status-dot dot-soon"></span>
+        </div>
+        <h3 class="cs-title">Impact Report Email — Turning Annual Data into Donor Stories</h3>
+        <p class="cs-desc">How to restructure a data-heavy impact report email using the Identifiable Victim Effect and narrative transportation to boost open-to-click rates.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">Narrative Transport</span>
+          <span class="cs-tag">Slovic 2007</span>
+          <span class="cs-tag">Impact Reporting</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 8 ── -->
+    <div class="cs-card" data-tags="donor ux">
+      <div class="cs-card-thumb thumb-8">
+        <div class="thumb-icon">🗺️</div>
+        <div class="thumb-label">Case Study 08</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">Donor Journey · UX</span>
+          <span class="cs-status-dot dot-soon"></span>
+        </div>
+        <h3 class="cs-title">First-time Donor Welcome Journey — The Critical 48 Hours</h3>
+        <p class="cs-desc">Mapping the first-time donor's emotional arc after their first gift, and designing a welcome email sequence that builds identity, reduces buyer's remorse, and plants the next ask.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">Onboarding</span>
+          <span class="cs-tag">Buyer's Remorse</span>
+          <span class="cs-tag">Commitment Theory</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 9 ── -->
+    <div class="cs-card" data-tags="conversion email">
+      <div class="cs-card-thumb thumb-9">
+        <div class="thumb-icon">⏰</div>
+        <div class="thumb-label">Case Study 09</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">Email · Timing</span>
+          <span class="cs-status-dot dot-soon"></span>
+        </div>
+        <h3 class="cs-title">Send-Time Optimisation — When Donors Are Most Likely to Give</h3>
+        <p class="cs-desc">Using mood and cognitive load research to identify peak giving moments in the week — and how to sequence campaign emails around those windows.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">Cognitive Load</span>
+          <span class="cs-tag">Send-Time Testing</span>
+          <span class="cs-tag">Mood Research</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 10 ── -->
+    <div class="cs-card" data-tags="ux conversion">
+      <div class="cs-card-thumb thumb-10">
+        <div class="thumb-icon">📱</div>
+        <div class="thumb-label">Case Study 10</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">UX · Mobile</span>
+          <span class="cs-status-dot dot-soon"></span>
+        </div>
+        <h3 class="cs-title">Mobile Donation Experience — Friction Audit</h3>
+        <p class="cs-desc">A step-by-step friction audit of the mobile donation flow: keyboard triggers, field count, scroll depth, and thumb-zone placement of the donate button.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">Mobile UX</span>
+          <span class="cs-tag">Friction Audit</span>
+          <span class="cs-tag">Fitts's Law</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 11 ── -->
+    <div class="cs-card" data-tags="content donor">
+      <div class="cs-card-thumb thumb-11">
+        <div class="thumb-icon">💬</div>
+        <div class="thumb-label">Case Study 11</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">Content · Language</span>
+          <span class="cs-status-dot dot-soon"></span>
+        </div>
+        <h3 class="cs-title">CTA Button Language — "Give" vs "Donate" vs "Help Now"</h3>
+        <p class="cs-desc">A linguistic analysis of CTA button copy across top nonprofit sites — which words signal urgency, identity, or transaction, and what the data says about each.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">CTA Copywriting</span>
+          <span class="cs-tag">Linguistic Priming</span>
+          <span class="cs-tag">Word Choice</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 12 ── -->
+    <div class="cs-card" data-tags="email conversion">
+      <div class="cs-card-thumb thumb-12">
+        <div class="thumb-icon">🔔</div>
+        <div class="thumb-label">Case Study 12</div>
+      </div>
+      <div class="cs-card-body">
+        <div class="cs-meta">
+          <span class="cs-category">Email · Urgency</span>
+          <span class="cs-status-dot dot-soon"></span>
+        </div>
+        <h3 class="cs-title">Year-End Campaign Urgency — Scarcity Without Manipulation</h3>
+        <p class="cs-desc">How to create genuine urgency in year-end giving campaigns using real deadlines, matching gift framing, and Cialdini's scarcity principle — without dark patterns.</p>
+        <div class="cs-tags">
+          <span class="cs-tag">Scarcity</span>
+          <span class="cs-tag">Matching Gifts</span>
+          <span class="cs-tag">Ethical Design</span>
+        </div>
+        <div class="cs-footer">
+          <span class="cs-link-disabled">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- APPROACH SECTION -->
+<section class="section" id="approach" style="background:var(--ink); border-radius:0; max-width:100%; padding-top:4rem; padding-bottom:4rem;">
+  <div style="max-width:1140px; margin:0 auto; padding:0 2.5rem;">
+    <div class="section-head">
+      <div class="section-eyebrow" style="color:var(--purple-3);">My Approach</div>
+      <h2 class="section-title" style="color:white;">How every case study <em style="font-style:italic;color:#c4a0f0;">is built</em></h2>
+    </div>
+    <div class="approach-grid">
+      <div class="approach-card" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.1);">
+        <div class="approach-num" style="color:rgba(255,255,255,.3);">Step 01</div>
+        <h3 style="color:white;">Identify the real problem</h3>
+        <p style="color:rgba(255,255,255,.5);">Not "this looks bad" — but "at what moment does the donor psychologically disengage, and why?"</p>
+      </div>
+      <div class="approach-card" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.1);">
+        <div class="approach-num" style="color:rgba(255,255,255,.3);">Step 02</div>
+        <h3 style="color:white;">Name the theory</h3>
+        <p style="color:rgba(255,255,255,.5);">Every recommendation is backed by peer-reviewed research — not intuition, not trends, not "best practice."</p>
+      </div>
+      <div class="approach-card" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.1);">
+        <div class="approach-num" style="color:rgba(255,255,255,.3);">Step 03</div>
+        <h3 style="color:white;">Design the fix</h3>
+        <p style="color:rgba(255,255,255,.5);">A concrete before/after with annotated reasoning — not a vague suggestion, but a ready-to-implement solution.</p>
+      </div>
+      <div class="approach-card" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.1);">
+        <div class="approach-num" style="color:rgba(255,255,255,.3);">Step 04</div>
+        <h3 style="color:white;">Quantify the outcome</h3>
+        <p style="color:rgba(255,255,255,.5);">Projected lift based on published nonprofit A/B test benchmarks — giving stakeholders something measurable to test against.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA BAND -->
+<div class="cta-band" id="contact">
+  <h2>Want to talk strategy? <em>Let's connect.</em></h2>
+  <p>Currently exploring opportunities in web &amp; email marketing at mission-driven organisations.</p>
+  <div class="cta-buttons">
+    <a href="mailto:yourname@email.com" class="btn-primary">✉ Email me</a>
+    <a href="https://linkedin.com/in/yourname" class="btn-ghost">LinkedIn →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 <strong>Your Name</strong> — Web &amp; Email Marketing Portfolio</span>
+  <span>Built to be hosted on GitHub Pages · <a href="camh_portfolio_case_study.html" style="color:rgba(255,255,255,.5);">Case Study 01 →</a></span>
+</footer>
+
+<script>
+function filterCards(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.cs-card').forEach(card => {
+    const tags = card.dataset.tags || '';
+    const show = tag === 'all' || tags.includes(tag);
+    card.style.opacity = show ? '1' : '0.25';
+    card.style.pointerEvents = show ? 'auto' : 'none';
+    card.style.transform = show ? '' : 'scale(0.97)';
+    card.style.transition = 'opacity .25s, transform .25s';
+  });
+}
+</script>
+</body>
+</html>
